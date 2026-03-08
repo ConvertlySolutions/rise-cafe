@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rise Café – Bewdley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,700;12..96,800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #fdf9f3;
+    --ink:      #2d2a2e;
+    --yellow:   #ffd866;
+    --yellow-d: #f0c030;
+    --pink:     #ff6188;
+    --green:    #a9dc76;
+    --cyan:     #78dce8;
+    --purple:   #ab9df2;
+    --orange:   #fc9867;
+    --warm:     #f5ede0;
+    --muted:    #7c7980;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: var(--bg);
+    border-bottom: 2px solid var(--ink);
+  }
+  .nav-logo {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800; font-size: 1.4rem; letter-spacing: -0.03em;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-logo .dot { 
+    width: 1rem; height: 1rem; border-radius: 50%;
+    background: var(--yellow); border: 2px solid var(--ink);
+    display: inline-block;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--ink);
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 2px; background: var(--yellow); transform: scaleX(0);
+    transform-origin: left; transition: transform 0.2s ease;
+  }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--yellow); color: var(--ink); border: 2px solid var(--ink);
+    padding: 0.5rem 1.25rem; font-weight: 700; font-size: 0.85rem;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .nav-cta:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    margin-top: 62px;
+    min-height: calc(100vh - 62px);
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-bottom: 2px solid var(--ink);
+  }
+  .hero-left {
+    padding: 5rem 3rem 4rem;
+    background: var(--yellow);
+    border-right: 2px solid var(--ink);
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+  .hero-left::before {
+    content: '☕';
+    position: absolute; bottom: -1rem; right: -1rem;
+    font-size: 18rem; opacity: 0.08; line-height: 1;
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--ink); color: var(--yellow);
+    padding: 0.3rem 0.8rem; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    width: fit-content;
+    animation: fadeDown 0.6s ease both;
+  }
+  .hero-h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 1; letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-top: 1.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-h1 em { font-style: italic; color: #2d2a2e; }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--ink); font-weight: 300;
+    line-height: 1.6; max-width: 28ch; margin-top: 1.5rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem;
+    animation: fadeUp 0.7s 0.35s ease both;
+  }
+  .btn-primary {
+    background: var(--ink); color: var(--yellow);
+    border: 2px solid var(--ink); padding: 0.75rem 1.75rem;
+    font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em;
+    text-decoration: none; display: inline-block;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.25);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 rgba(0,0,0,0.25); }
+  .btn-outline {
+    background: transparent; color: var(--ink);
+    border: 2px solid var(--ink); padding: 0.75rem 1.75rem;
+    font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em;
+    text-decoration: none; display: inline-block;
+    transition: background 0.15s;
+  }
+  .btn-outline:hover { background: rgba(0,0,0,0.08); }
+  .hero-meta {
+    display: flex; gap: 2rem; margin-top: 3rem;
+    animation: fadeUp 0.7s 0.45s ease both;
+  }
+  .hero-stat strong { display: block; font-family: 'Bricolage Grotesque',sans-serif; font-size: 2rem; font-weight: 800; }
+  .hero-stat span { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.7; }
+
+  /* right side */
+  .hero-right {
+    background: var(--warm);
+    display: flex; flex-direction: column;
+    padding: 2rem;
+    gap: 1rem;
+    animation: fadeIn 0.8s 0.2s ease both;
+  }
+  .hero-photo-grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 0.75rem; height: 100%;
+  }
+  .photo-card {
+    background: var(--ink); border: 2px solid var(--ink);
+    overflow: hidden; position: relative;
+  }
+  .photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-card.large { grid-row: span 2; }
+  .photo-card .label {
+    position: absolute; bottom: 0.5rem; left: 0.5rem;
+    background: var(--yellow); color: var(--ink);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em;
+    text-transform: uppercase; padding: 0.2rem 0.5rem;
+    border: 1.5px solid var(--ink);
+  }
+
+  /* fake photo placeholders */
+  .photo-placeholder {
+    width: 100%; height: 100%; min-height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .p1 { background: #e8d5b0; }
+  .p2 { background: #d4c4a0; }
+  .p3 { background: #c8b890; }
+  .p4 { background: #bca880; }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--ink); color: var(--yellow);
+    padding: 0.75rem 0; overflow: hidden;
+    border-bottom: 2px solid var(--ink);
+  }
+  .marquee-track {
+    display: flex; gap: 0; width: max-content;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1rem; font-weight: 800; letter-spacing: 0.04em;
+    text-transform: uppercase; white-space: nowrap;
+    padding: 0 2.5rem;
+  }
+  .marquee-item .sep { color: var(--pink); margin-left: 2.5rem; }
+
+  /* ── INFO STRIP ── */
+  .info-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-bottom: 2px solid var(--ink);
+  }
+  .info-cell {
+    padding: 2rem 2.5rem; border-right: 2px solid var(--ink);
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .info-cell:last-child { border-right: none; }
+  .info-icon {
+    width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    background: var(--yellow); border: 2px solid var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .info-cell h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem; }
+  .info-cell p { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── MENU SECTION ── */
+  .section-menu {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-bottom: 2px solid var(--ink);
+  }
+  .menu-intro {
+    padding: 5rem 3.5rem;
+    border-right: 2px solid var(--ink);
+    background: var(--warm);
+  }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-label::before { content: ''; width: 2rem; height: 2px; background: var(--yellow); display: inline-block; }
+  .section-h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.5rem;
+  }
+  .section-h2 em { color: var(--pink); }
+  .menu-desc { font-size: 1rem; line-height: 1.7; color: var(--muted); max-width: 36ch; }
+  .menu-grid {
+    padding: 3rem;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .menu-cat {
+    border-bottom: 1.5px solid rgba(45,42,46,0.12);
+    padding: 1.25rem 0;
+  }
+  .menu-cat:last-child { border-bottom: none; }
+  .menu-cat-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 0.75rem;
+  }
+  .menu-cat-name {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .menu-tag {
+    background: var(--yellow); border: 1.5px solid var(--ink);
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 0.1rem 0.45rem;
+  }
+  .menu-items { display: flex; flex-direction: column; gap: 0.5rem; }
+  .menu-item {
+    display: flex; justify-content: space-between;
+    font-size: 0.9rem;
+  }
+  .menu-item-name { color: var(--ink); }
+  .menu-item-price { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* ── COMMUNITY ── */
+  .section-community {
+    background: var(--yellow);
+    border-bottom: 2px solid var(--ink);
+    padding: 5rem 3.5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center;
+  }
+  .community-text .section-h2 em { color: var(--ink); font-style: normal; text-decoration: underline; text-underline-offset: 4px; }
+  .community-desc { font-size: 1rem; line-height: 1.7; margin: 1.5rem 0 2rem; max-width: 40ch; }
+  .community-badges { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .badge {
+    background: var(--ink); color: var(--yellow);
+    border: 2px solid var(--ink); padding: 0.4rem 1rem;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em;
+  }
+  .badge.light { background: var(--bg); color: var(--ink); }
+  .community-card {
+    background: var(--bg); border: 2px solid var(--ink);
+    padding: 2rem; box-shadow: 6px 6px 0 var(--ink);
+  }
+  .community-card .quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem; line-height: 1.5; font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .reviewer { display: flex; align-items: center; gap: 0.75rem; }
+  .reviewer-avatar {
+    width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    background: var(--yellow); border: 2px solid var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem;
+  }
+  .reviewer-name { font-weight: 700; font-size: 0.9rem; }
+  .reviewer-sub { font-size: 0.75rem; color: var(--muted); }
+  .stars { color: #f0a000; font-size: 0.85rem; letter-spacing: 0.05em; margin-top: 0.2rem; }
+
+  /* ── FIND US ── */
+  .section-find {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-bottom: 2px solid var(--ink);
+  }
+  .find-map {
+    background: var(--ink);
+    min-height: 380px;
+    display: flex; align-items: center; justify-content: center;
+    border-right: 2px solid var(--ink);
+    position: relative; overflow: hidden;
+  }
+  /* decorative map-like SVG grid */
+  .find-map::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,216,102,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,216,102,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .map-pin-wrap {
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    z-index: 1;
+  }
+  .map-pin {
+    font-size: 3rem; animation: pulse 2s ease-in-out infinite;
+  }
+  .map-label {
+    background: var(--yellow); color: var(--ink);
+    border: 2px solid rgba(255,255,255,0.3);
+    padding: 0.5rem 1.25rem;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800; font-size: 0.9rem; letter-spacing: 0.04em;
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .find-info {
+    padding: 4rem 3.5rem;
+    display: flex; flex-direction: column; gap: 2rem;
+  }
+  .find-detail {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    padding-bottom: 2rem; border-bottom: 1.5px solid rgba(45,42,46,0.1);
+  }
+  .find-detail:last-child { border-bottom: none; padding-bottom: 0; }
+  .find-icon {
+    width: 3rem; height: 3rem; background: var(--yellow); border: 2px solid var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .find-detail h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.3rem; }
+  .find-detail p, .find-detail address { font-size: 0.95rem; color: var(--muted); font-style: normal; line-height: 1.6; }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem 1.5rem; font-size: 0.85rem; }
+  .hours-grid span { color: var(--muted); }
+  .hours-grid strong { color: var(--ink); font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: var(--yellow);
+    padding: 3rem 3.5rem;
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem;
+    align-items: start;
+  }
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem; font-style: italic;
+    margin-bottom: 0.75rem;
+  }
+  .footer-sub { font-size: 0.85rem; opacity: 0.55; line-height: 1.6; max-width: 28ch; }
+  .footer-col h4 {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; opacity: 0.5; margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-col a { color: var(--yellow); text-decoration: none; font-size: 0.9rem; opacity: 0.8; transition: opacity 0.15s; }
+  .footer-col a:hover { opacity: 1; }
+  .footer-bottom {
+    background: var(--ink); border-top: 1px solid rgba(255,216,102,0.15);
+    padding: 1rem 3.5rem; display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 0.75rem; color: rgba(255,216,102,0.4); }
+  .social-links { display: flex; gap: 1rem; }
+  .social-link {
+    width: 2rem; height: 2rem; border: 1px solid rgba(255,216,102,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--yellow); text-decoration: none; font-size: 0.8rem;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .social-link:hover { background: rgba(255,216,102,0.1); border-color: var(--yellow); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .info-strip { grid-template-columns: 1fr; }
+    .info-cell { border-right: none; border-bottom: 2px solid var(--ink); }
+    .info-cell:last-child { border-bottom: none; }
+    .section-menu { grid-template-columns: 1fr; }
+    .menu-intro { border-right: none; border-bottom: 2px solid var(--ink); }
+    .section-community { grid-template-columns: 1fr; }
+    .section-find { grid-template-columns: 1fr; }
+    .find-map { border-right: none; border-bottom: 2px solid var(--ink); }
+    footer { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span class="dot"></span> Rise Café</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#find">Find Us</a></li>
+  </ul>
+  <a href="https://www.facebook.com/risecafebewdley" target="_blank" class="nav-cta">Follow Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div>
+      <div class="hero-tag">☀ Bewdley's favourite café</div>
+      <h1 class="hero-h1">Good coffee,<br><em>great</em> people.</h1>
+      <p class="hero-sub">Independent coffee shop on the banks of the Severn. Powered by women, fuelled by community.</p>
+      <div class="hero-actions">
+        <a href="#find" class="btn-primary">Find Us</a>
+        <a href="#menu" class="btn-outline">See Menu</a>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-stat"><strong>4.9★</strong><span>28 Google Reviews</span></div>
+      <div class="hero-stat"><strong>1.6K</strong><span>Followers</span></div>
+      <div class="hero-stat"><strong>Run Club</strong><span>Every Sunday</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-grid">
+      <div class="photo-card large">
+        <div class="photo-placeholder p1">☕</div>
+        <span class="label">Dine in</span>
+      </div>
+      <div class="photo-card">
+        <div class="photo-placeholder p2">🥪</div>
+        <span class="label">Fresh food</span>
+      </div>
+      <div class="photo-card">
+        <div class="photo-placeholder p3">🏃</div>
+        <span class="label">Run club</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Specialty Coffee <span class="sep">✦</span></span>
+    <span class="marquee-item">Fresh Food Daily <span class="sep">✦</span></span>
+    <span class="marquee-item">Rise-Up Run Club <span class="sep">✦</span></span>
+    <span class="marquee-item">Dine In · Takeaway <span class="sep">✦</span></span>
+    <span class="marquee-item">Bewdley, Worcestershire <span class="sep">✦</span></span>
+    <span class="marquee-item">Powered by Women <span class="sep">✦</span></span>
+    <span class="marquee-item">Specialty Coffee <span class="sep">✦</span></span>
+    <span class="marquee-item">Fresh Food Daily <span class="sep">✦</span></span>
+    <span class="marquee-item">Rise-Up Run Club <span class="sep">✦</span></span>
+    <span class="marquee-item">Dine In · Takeaway <span class="sep">✦</span></span>
+    <span class="marquee-item">Bewdley, Worcestershire <span class="sep">✦</span></span>
+    <span class="marquee-item">Powered by Women <span class="sep">✦</span></span>
+  </div>
+</div>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-cell">
+    <div class="info-icon">📍</div>
+    <div>
+      <h3>Location</h3>
+      <p>10 Severn Side North<br>Bewdley, DY12 2EE</p>
+    </div>
+  </div>
+  <div class="info-cell">
+    <div class="info-icon">🕐</div>
+    <div>
+      <h3>Opening Hours</h3>
+      <p>Mon–Fri 9:30am–3pm<br>Sat–Sun 9:30am–4pm</p>
+    </div>
+  </div>
+  <div class="info-cell">
+    <div class="info-icon">🍽</div>
+    <div>
+      <h3>Services</h3>
+      <p>Dine-in · Outdoor seating<br>Takeaway available</p>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="section-menu" id="menu">
+  <div class="menu-intro">
+    <p class="section-label">What we serve</p>
+    <h2 class="section-h2">Honestly good<br><em>food & drink</em></h2>
+    <p class="menu-desc">Everything is made with care, from our espresso to our toasties. Locally sourced where we can, always fresh.</p>
+    <br><br>
+    <p class="menu-desc" style="font-size:0.85rem;">Prices from £1–10 per person. Cash and card accepted.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-cat">
+      <div class="menu-cat-head">
+        <span class="menu-cat-name">Espresso & Coffee</span>
+        <span class="menu-tag">Hot</span>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item"><span class="menu-item-name">Flat White</span><span class="menu-item-price">£3.20</span></div>
+        <div class="menu-item"><span class="menu-item-name">Cappuccino</span><span class="menu-item-price">£3.40</span></div>
+        <div class="menu-item"><span class="menu-item-name">Cortado</span><span class="menu-item-price">£2.90</span></div>
+        <div class="menu-item"><span class="menu-item-name">Oat Latte</span><span class="menu-item-price">£3.60</span></div>
+      </div>
+    </div>
+    <div class="menu-cat">
+      <div class="menu-cat-head">
+        <span class="menu-cat-name">Breakfast & Brunch</span>
+        <span class="menu-tag">All day</span>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item"><span class="menu-item-name">Toasted Sandwiches</span><span class="menu-item-price">from £4.50</span></div>
+        <div class="menu-item"><span class="menu-item-name">Pastries</span><span class="menu-item-price">from £2.50</span></div>
+        <div class="menu-item"><span class="menu-item-name">Homemade Cake</span><span class="menu-item-price">from £3.00</span></div>
+      </div>
+    </div>
+    <div class="menu-cat">
+      <div class="menu-cat-head">
+        <span class="menu-cat-name">Cold Drinks</span>
+        <span class="menu-tag">Chilled</span>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item"><span class="menu-item-name">Iced Latte</span><span class="menu-item-price">£3.80</span></div>
+        <div class="menu-item"><span class="menu-item-name">Cold Brew</span><span class="menu-item-price">£3.50</span></div>
+        <div class="menu-item"><span class="menu-item-name">Fresh Juice</span><span class="menu-item-price">£3.20</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="section-community" id="community">
+  <div class="community-text">
+    <p class="section-label">More than a café</p>
+    <h2 class="section-h2">Built on<br><span style="text-decoration:underline;text-underline-offset:6px;">community</span></h2>
+    <p class="community-desc">From our weekly Rise-Up Run Club with Bewdley Bootcamp to celebrating International Women's Day — Rise Café is a space for everyone.</p>
+    <div class="community-badges">
+      <span class="badge">🏃 Sunday Run Club</span>
+      <span class="badge light">♀ Women Owned</span>
+      <span class="badge">🌿 Dog Friendly</span>
+      <span class="badge light">🎉 Events</span>
+    </div>
+  </div>
+  <div class="community-card">
+    <p class="quote">"Another really busy morning and great to see so many people out… best café in Bewdley hands down."</p>
+    <div class="reviewer">
+      <div class="reviewer-avatar">G</div>
+      <div>
+        <div class="reviewer-name">Google Review</div>
+        <div class="stars">★★★★★</div>
+        <div class="reviewer-sub">4.9 avg · 28 reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIND US -->
+<section class="section-find" id="find">
+  <div class="find-map">
+    <div class="map-pin-wrap">
+      <div class="map-pin">📍</div>
+      <div class="map-label">Rise Café · Bewdley</div>
+    </div>
+  </div>
+  <div class="find-info">
+    <p class="section-label">Get here</p>
+    <h2 class="section-h2" style="font-size:2.5rem">Find<br><em>Us</em></h2>
+    <div class="find-detail">
+      <div class="find-icon">📍</div>
+      <div>
+        <h3>Address</h3>
+        <address>10 Severn Side North<br>Bewdley, DY12 2EE</address>
+      </div>
+    </div>
+    <div class="find-detail">
+      <div class="find-icon">🕐</div>
+      <div>
+        <h3>Hours</h3>
+        <div class="hours-grid">
+          <span>Mon – Fri</span><strong>9:30am – 3pm</strong>
+          <span>Sat – Sun</span><strong>9:30am – 4pm</strong>
+        </div>
+      </div>
+    </div>
+    <div class="find-detail">
+      <div class="find-icon">📱</div>
+      <div>
+        <h3>Socials</h3>
+        <p>@risecafebewdley on Instagram & Facebook</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Rise Café</div>
+    <p class="footer-sub">An independent coffee shop on the Severn, in the heart of Bewdley. Mon–Fri 9:30–3pm · Sat–Sun 9:30–4pm.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Visit</h4>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#community">Events</a></li>
+      <li><a href="#find">Directions</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Follow</h4>
+    <ul>
+      <li><a href="https://instagram.com/risecafebewdley" target="_blank">Instagram</a></li>
+      <li><a href="https://www.facebook.com/risecafebewdley" target="_blank">Facebook</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 Rise Café, Bewdley. All rights reserved.</p>
+  <div class="social-links">
+    <a href="https://instagram.com/risecafebewdley" target="_blank" class="social-link">IG</a>
+    <a href="https://www.facebook.com/risecafebewdley" target="_blank" class="social-link">FB</a>
+  </div>
+</div>
+
+</body>
+</html>
